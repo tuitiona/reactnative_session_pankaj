@@ -5,41 +5,49 @@
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import React from 'react';
+import { View } from 'react-native';
+import Login from './src/Login';
+import RNFlatList from './src/RNFlatList';
+import CustomDropDown from './src/CustomDropDown';
+import FlexBoxSample from './src/FlexBoxSample';
+import UserList from './src/screens/UserLists';
+import ConditionalComponent from './src/ConditionalComponent';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
 
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+const App =()=>{
+  const Stack = createNativeStackNavigator();
 
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
+     <NavigationContainer>
+        <Stack.Navigator initialRouteName='userlist'
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+        screenOptions={{
+          headerStyle:{
+          backgroundColor:'#BAF2BB'
+        },
+         headerShown:false,
+      
+      }}
+        
+        >
+          <Stack.Screen 
+          name="rnflatlist"
+          component={RNFlatList} />
+          <Stack.Screen 
+          name="login" 
+          options={{title:'Login'}}
+          component={Login} />
+          <Stack.Screen name="flexsample" component={FlexBoxSample} />
+          <Stack.Screen name="ccomponent" component={ConditionalComponent} />
+          <Stack.Screen name="userlist" component={UserList} />        
+        
+        </Stack.Navigator>
+     </NavigationContainer>
+  )
+
+}
 
 export default App;
